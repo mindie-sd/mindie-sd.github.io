@@ -138,6 +138,11 @@ export const Footer: React.FC<FooterProps> = ({ lang, onNavigate }) => {
                 </a>
               </li>
               <li>
+                <a href={REPO_LINKS.yearbook2026}>
+                  {lang === 'en' ? '2026 Yearbook' : '2026 年度年鉴'}
+                </a>
+              </li>
+              <li>
                 <a href="./rss.xml" target="_blank" rel="noopener noreferrer">
                   RSS Feed
                 </a>

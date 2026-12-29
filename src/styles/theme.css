@@ -71,6 +71,7 @@
 
   --wrap: 1200px;
   --header-h: 64px;
+  --promo-h: 0px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -162,6 +163,10 @@ img {
   background: var(--bg);
 }
 
+.msd-shell.has-promo {
+  --promo-h: 38px;
+}
+
 .msd-wrap {
   width: 100%;
   max-width: var(--wrap);
@@ -192,11 +197,143 @@ img {
   left: 0;
   right: 0;
   z-index: 80;
-  min-height: var(--header-h);
+  min-height: calc(var(--header-h) + var(--promo-h));
   background: transparent;
   border-bottom: 1px solid transparent;
   transition: background-color 0.24s var(--ease-out), border-color 0.24s var(--ease-out),
     backdrop-filter 0.24s var(--ease-out), box-shadow 0.24s var(--ease-out);
+}
+
+/* Temporary Dismissible Top Announcement Bar */
+.msd-promo-bar {
+  height: var(--promo-h);
+  background: linear-gradient(
+    90deg,
+    rgba(22, 8, 10, 0.96) 0%,
+    rgba(48, 12, 17, 0.96) 50%,
+    rgba(22, 8, 10, 0.96) 100%
+  );
+  border-bottom: 1px solid rgba(240, 68, 73, 0.28);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+}
+
+html.light .msd-promo-bar {
+  background: linear-gradient(90deg, #fdf3f3 0%, #fae6e7 50%, #fdf3f3 100%);
+  border-bottom-color: rgba(201, 26, 33, 0.18);
+}
+
+.msd-promo-inner {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-right: 2.5rem;
+}
+
+.msd-promo-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 0.8125rem;
+  line-height: 1;
+  color: #f5f5f7;
+  white-space: nowrap;
+  transition: opacity 0.16s var(--ease-out);
+}
+
+html.light .msd-promo-link {
+  color: #1d1d1f;
+}
+
+.msd-promo-link:hover {
+  opacity: 0.94;
+}
+
+.msd-promo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.26rem;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  background: #d92329;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+html.light .msd-promo-badge {
+  background: #c91a21;
+}
+
+.msd-promo-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+
+.msd-promo-text-mobile {
+  display: none;
+}
+
+.msd-promo-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  color: #ff787c;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+html.light .msd-promo-cta {
+  color: #c91a21;
+}
+
+.msd-promo-cta svg {
+  transition: transform 0.18s var(--ease-out);
+}
+
+.msd-promo-link:hover .msd-promo-cta svg {
+  transform: translateX(3px);
+}
+
+.msd-promo-close {
+  position: absolute;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(245, 245, 247, 0.62);
+  cursor: pointer;
+  transition: color 0.16s var(--ease-out), background-color 0.16s var(--ease-out);
+}
+
+.msd-promo-close:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+html.light .msd-promo-close {
+  color: rgba(29, 29, 31, 0.55);
+}
+
+html.light .msd-promo-close:hover {
+  color: #1d1d1f;
+  background: rgba(201, 26, 33, 0.1);
 }
 
 .msd-header.is-scrolled {
@@ -554,7 +691,7 @@ html.light .msd-pypi-link:hover {
    ========================================================================== */
 .msd-hero {
   position: relative;
-  padding: calc(var(--header-h) + 40px) 0 72px;
+  padding: calc(var(--header-h) + var(--promo-h) + 40px) 0 72px;
   overflow: hidden;
   background:
     radial-gradient(960px 460px at 50% -60px, rgba(225, 37, 43, 0.16), transparent 68%),
@@ -1775,7 +1912,7 @@ html.light .msd-code-pre {
    Blog Index & Article Reader (Content-First Opening, 65ch Prose)
    ========================================================================== */
 .msd-page-top {
-  padding: calc(var(--header-h) + 40px) 0 96px;
+  padding: calc(var(--header-h) + var(--promo-h) + 40px) 0 96px;
 }
 
 .msd-blog-featured {
@@ -1825,7 +1962,7 @@ html.light .msd-code-pre {
 
 .msd-toc {
   position: sticky;
-  top: calc(var(--header-h) + 28px);
+  top: calc(var(--header-h) + var(--promo-h) + 28px);
   max-height: calc(100vh - 110px);
   overflow-y: auto;
 }
@@ -1881,7 +2018,7 @@ html.light .msd-code-pre {
   letter-spacing: -0.03em;
   line-height: 1.2;
   color: var(--fg-strong);
-  scroll-margin-top: 88px;
+  scroll-margin-top: calc(var(--header-h) + var(--promo-h) + 24px);
   border-top: 1px solid var(--hairline);
 }
 
@@ -1896,7 +2033,7 @@ html.light .msd-code-pre {
   font-size: var(--text-body);
   font-weight: 700;
   color: var(--fg-strong);
-  scroll-margin-top: 88px;
+  scroll-margin-top: calc(var(--header-h) + var(--promo-h) + 24px);
 }
 
 .msd-prose p {
@@ -2278,11 +2415,24 @@ html.light .hljs-params {
 }
 
 @media (max-width: 640px) {
+  .msd-promo-inner {
+    justify-content: flex-start;
+    padding-right: 2.25rem;
+  }
+  .msd-promo-text-desktop {
+    display: none;
+  }
+  .msd-promo-text-mobile {
+    display: inline;
+  }
+  .msd-promo-close {
+    right: 0.9rem;
+  }
   .msd-chapter {
     padding: 68px 0;
   }
   .msd-hero {
-    padding: calc(var(--header-h) + 30px) 0 56px;
+    padding: calc(var(--header-h) + var(--promo-h) + 30px) 0 56px;
   }
   .msd-wrap {
     padding: 0 1.15rem;

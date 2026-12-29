@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "check": "node scripts/check_content.mjs",
-    "build": "node scripts/check_content.mjs && tsc && vite build && node scripts/generate_feeds.mjs",
+    "build:site": "node scripts/check_content.mjs && tsc && vite build && node scripts/generate_feeds.mjs",
+    "build:yearbook": "npm --prefix yearbook-2026 run build && node scripts/assemble_yearbook.mjs",
+    "build": "npm run build:site && npm run build:yearbook",
     "preview": "vite preview"
   },
   "dependencies": {

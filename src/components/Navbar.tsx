@@ -11,8 +11,8 @@
  */
 
 import React, { useEffect, useState } from 'react';
-import { ArrowUpRight, ExternalLink, Menu, Moon, Sun, X } from 'lucide-react';
-import { Lang, REPO_LINKS } from '../data/siteData';
+import { ArrowRight, ArrowUpRight, ExternalLink, Menu, Moon, Sparkles, Sun, X } from 'lucide-react';
+import { Lang, REPO_LINKS, YEARBOOK_PROMO } from '../data/siteData';
 import { usePypiVersion } from '../utils/usePypiVersion';
 
 interface NavbarProps {
@@ -20,6 +20,8 @@ interface NavbarProps {
   lang: Lang;
   theme: 'dark' | 'light';
   blogCount: number;
+  promoVisible: boolean;
+  onDismissPromo: () => void;
   onNavigate: (hash: string) => void;
   onToggleLang: () => void;
   onToggleTheme: () => void;
@@ -30,6 +32,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   lang,
   theme,
   blogCount,
+  promoVisible,
+  onDismissPromo,
   onNavigate,
   onToggleLang,
   onToggleTheme,
@@ -71,6 +75,41 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className={`msd-header ${scrolled || mobileOpen ? 'is-scrolled' : ''}`}>
+      {promoVisible && (
+        <div
+          className="msd-promo-bar"
+          role="region"
+          aria-label={lang === 'en' ? '2026 Yearbook announcement' : '2026 年度年鉴公告'}
+        >
+          <div className="msd-wrap msd-promo-inner">
+            <a className="msd-promo-link" href={YEARBOOK_PROMO.href}>
+              <span className="msd-promo-badge">
+                <Sparkles size={11} aria-hidden="true" />
+                <span>{YEARBOOK_PROMO.badge[lang]}</span>
+              </span>
+              <span className="msd-promo-text msd-promo-text-desktop">
+                {YEARBOOK_PROMO.message[lang]}
+              </span>
+              <span className="msd-promo-text msd-promo-text-mobile">
+                {YEARBOOK_PROMO.mobileMessage[lang]}
+              </span>
+              <span className="msd-promo-cta">
+                <span>{YEARBOOK_PROMO.cta[lang]}</span>
+                <ArrowRight size={13} aria-hidden="true" />
+              </span>
+            </a>
+            <button
+              type="button"
+              className="msd-promo-close"
+              onClick={onDismissPromo}
+              aria-label={lang === 'en' ? 'Dismiss announcement' : '关闭公告条'}
+              title={lang === 'en' ? 'Dismiss' : '关闭'}
+            >
+              <X size={14} aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      )}
       <div className="msd-wrap msd-header-inner">
         <div className="msd-brand-group">
           <a

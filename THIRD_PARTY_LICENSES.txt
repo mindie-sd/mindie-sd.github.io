@@ -7,7 +7,7 @@ static website build (see package.json and package-lock.json for exact lockfile
 resolution):
 
 1. React & React DOM
-   - Packages: react (18.3.1), react-dom (18.3.1)
+   - Packages: react (18.3.1 in main site; 19.x in yearbook-2026), react-dom
    - License: MIT
    - Copyright: Meta Platforms, Inc. and affiliates
    - Homepage: https://react.dev/
@@ -31,10 +31,16 @@ resolution):
    - Homepage: https://highlightjs.org/
 
 5. Lucide React
-   - Package: lucide-react (0.460.0)
+   - Package: lucide-react (0.460.0 in main site; 0.511.x in yearbook-2026)
    - License: ISC
    - Copyright: Eric Fennis and Lucide Contributors
    - Homepage: https://lucide.dev/
+
+6. html-to-image (used in yearbook-2026)
+   - Package: html-to-image (1.11.x)
+   - License: MIT
+   - Copyright: bubkoo
+   - Homepage: https://github.com/bubkoo/html-to-image
 
 Build-time development tools (not redistributed as source in this repository):
 - Vite (MIT), @vitejs/plugin-react (MIT), TypeScript (Apache-2.0),

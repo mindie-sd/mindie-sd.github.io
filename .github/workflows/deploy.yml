@@ -30,12 +30,16 @@ jobs:
         with:
           node-version: '22'
           cache: 'npm'
-          cache-dependency-path: package-lock.json
+          cache-dependency-path: |
+            package-lock.json
+            yearbook-2026/package-lock.json
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Install dependencies (site + yearbook-2026)
+        run: |
+          npm ci
+          npm --prefix yearbook-2026 ci
 
-      - name: Validate content, typecheck, build & generate feeds
+      - name: Validate content, build site & yearbook-2026, generate feeds
         run: npm run build
 
       - name: Configure GitHub Pages

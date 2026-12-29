@@ -34,7 +34,48 @@ export const REPO_LINKS = {
   mxAttentionArxiv: 'https://arxiv.org/abs/2607.24377',
   rotateAttentionArxiv: 'https://arxiv.org/abs/2607.02584',
   rainFusionPdf: 'https://gitcode.com/Ascend/MindIE-SD/blob/dev/docs/tech_report/RainFusion2.0.pdf',
+  yearbook2026: './yearbook-2026/',
 };
+
+/**
+ * Temporary top announcement bar for the MindIE SD 2026 Developer Yearbook.
+ * Set `enabled: false` to hide immediately, or let `expiresAt` pass for automatic takedown.
+ * The permanent archive link in Footer remains accessible at `./yearbook-2026/`.
+ */
+export const YEARBOOK_PROMO = {
+  id: 'yearbook-2026',
+  enabled: true,
+  /** Optional ISO date (YYYY-MM-DD, CST end-of-day); set null to disable auto-expiry */
+  expiresAt: '2027-03-01' as string | null,
+  href: './yearbook-2026/',
+  badge: {
+    en: '2026 YEARBOOK',
+    zh: '2026 年度年鉴',
+  },
+  message: {
+    en: 'MindIE SD 2026 Developer Yearbook is live — unwrap your GitCode Wrapped',
+    zh: 'MindIE SD 2026 开发者年度年鉴上线 · 输入 GitCode ID 拆封你的年度报告',
+  },
+  mobileMessage: {
+    en: '2026 Yearbook is live — Unwrap Wrapped',
+    zh: '2026 开发者年鉴上线 · 拆封报告',
+  },
+  cta: {
+    en: 'Explore',
+    zh: '前往查看',
+  },
+} as const;
+
+export function isYearbookPromoActive(now: Date = new Date()): boolean {
+  if (!YEARBOOK_PROMO.enabled) return false;
+  if (YEARBOOK_PROMO.expiresAt) {
+    const expiry = new Date(`${YEARBOOK_PROMO.expiresAt}T23:59:59+08:00`);
+    if (!Number.isNaN(expiry.getTime()) && now.getTime() > expiry.getTime()) {
+      return false;
+    }
+  }
+  return true;
+}
 
 export interface HeroKpi {
   value: string;

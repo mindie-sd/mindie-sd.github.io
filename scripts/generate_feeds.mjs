@@ -113,6 +113,7 @@ ${rssItems}
 const today = new Date().toISOString().slice(0, 10);
 const sitemapUrls = [
   `  <url><loc>${escapeXml(siteUrl)}</loc><lastmod>${today}</lastmod><priority>1.0</priority></url>`,
+  `  <url><loc>${escapeXml(`${siteUrl}yearbook-2026/`)}</loc><lastmod>${today}</lastmod><priority>0.9</priority></url>`,
   `  <url><loc>${escapeXml(siteUrl)}#/blog</loc><lastmod>${today}</lastmod><priority>0.9</priority></url>`,
   ...posts.map(
     (p) =>

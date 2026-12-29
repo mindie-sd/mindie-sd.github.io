@@ -232,7 +232,8 @@ if (!fs.existsSync(BLOG_DIR)) {
   }
 }
 
-// 2. Check asset sizes & PNG metadata hygiene in public/assets/
+// 2. Check asset sizes & PNG metadata hygiene in public/assets/ and yearbook-2026/public/
+const YEARBOOK_DIR = path.join(ROOT, 'yearbook-2026');
 if (fs.existsSync(ASSETS_DIR)) {
   for (const name of fs.readdirSync(ASSETS_DIR).sort()) {
     const full = path.join(ASSETS_DIR, name);
@@ -255,12 +256,24 @@ if (fs.existsSync(ASSETS_DIR)) {
   }
 }
 
+for (const pngFile of walkFiles(path.join(YEARBOOK_DIR, 'public'), (f) => /\.png$/i.test(f))) {
+  const rel = path.relative(ROOT, pngFile);
+  const stat = fs.statSync(pngFile);
+  if (stat.size > MAX_ASSET_BYTES) {
+    errors.push(`[${rel}] File size ${(stat.size / 1024 / 1024).toFixed(2)} MB exceeds 8 MB limit.`);
+  }
+  checkPngMetadata(pngFile, rel);
+}
+
 // 3. Check Mulan PSL v2 copyright headers across source & script files
 const headerTargets = [
   ...walkFiles(path.join(ROOT, 'src'), (f) => /\.(ts|tsx|css)$/.test(f)),
   ...walkFiles(path.join(ROOT, 'scripts'), (f) => /\.mjs$/.test(f)),
+  ...walkFiles(path.join(YEARBOOK_DIR, 'src'), (f) => /\.(ts|tsx|css)$/.test(f)),
+  ...walkFiles(path.join(YEARBOOK_DIR, 'scripts'), (f) => /\.py$/.test(f)),
   path.join(ROOT, 'vite.config.ts'),
   path.join(ROOT, 'deploy-gh-pages.sh'),
+  path.join(YEARBOOK_DIR, 'vite.config.ts'),
 ].filter((f) => fs.existsSync(f));
 
 for (const filePath of headerTargets) {
@@ -275,6 +288,8 @@ for (const filePath of headerTargets) {
 const scanTargets = [
   ...walkFiles(path.join(ROOT, 'src'), (f) => /\.(ts|tsx|md|css)$/.test(f)),
   ...walkFiles(path.join(ROOT, 'scripts'), (f) => /\.mjs$/.test(f)),
+  ...walkFiles(path.join(YEARBOOK_DIR, 'src'), (f) => /\.(ts|tsx|css|json)$/.test(f)),
+  ...walkFiles(path.join(YEARBOOK_DIR, 'scripts'), (f) => /\.py$/.test(f)),
 ];
 
 const PRIVATE_KEY_RE = /-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY-----/;

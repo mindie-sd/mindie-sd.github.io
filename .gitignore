@@ -3,3 +3,4 @@ dist/
 .vite/
 *.local
 .DS_Store
+yearbook-2026/scripts/gitcode_profiles_cache.json

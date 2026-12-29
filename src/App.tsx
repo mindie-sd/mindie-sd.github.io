@@ -15,7 +15,7 @@ import { BlogArticle, BlogIndex, ReturnOrigin } from './components/BlogPages';
 import { Footer } from './components/Footer';
 import { HomePage } from './components/HomePage';
 import { Navbar } from './components/Navbar';
-import { Lang } from './data/siteData';
+import { isYearbookPromoActive, Lang, YEARBOOK_PROMO } from './data/siteData';
 import { getAllBlogPosts, getBlogPostBySlug } from './utils/blogLoader';
 
 const HOME_SECTIONS: { id: string; en: string; zh: string }[] = [
@@ -76,6 +76,23 @@ export const App: React.FC = () => {
     const saved = localStorage.getItem('mindiesd-theme');
     return saved === 'light' ? 'light' : 'dark';
   });
+  const [promoVisible, setPromoVisible] = useState<boolean>(() => {
+    if (!isYearbookPromoActive()) return false;
+    try {
+      return localStorage.getItem(`mindiesd-promo-dismissed:${YEARBOOK_PROMO.id}`) !== '1';
+    } catch {
+      return true;
+    }
+  });
+
+  const handleDismissPromo = useCallback(() => {
+    setPromoVisible(false);
+    try {
+      localStorage.setItem(`mindiesd-promo-dismissed:${YEARBOOK_PROMO.id}`, '1');
+    } catch {
+      // ignore storage errors in restricted browsing modes
+    }
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -195,12 +212,14 @@ export const App: React.FC = () => {
   const isBlogIndex = routeState.path === '/blog' || routeState.path === '/blog/';
 
   return (
-    <div className="msd-shell">
+    <div className={`msd-shell${promoVisible ? ' has-promo' : ''}`}>
       <Navbar
         route={routeState.path}
         lang={lang}
         theme={theme}
         blogCount={posts.length}
+        promoVisible={promoVisible}
+        onDismissPromo={handleDismissPromo}
         onNavigate={handleNavigate}
         onToggleLang={() => setLang((prev) => (prev === 'en' ? 'zh' : 'en'))}
         onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
