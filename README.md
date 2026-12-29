@@ -123,4 +123,5 @@ npm run preview   # 本地预览构建后的静态产物 dist/
 - 站内所有模型名称、接口签名、硬件规格、论文引用与加速比数据，必须严格来源于已公开的 `Ascend/MindIE-SD` 仓库文档或公开 arXiv/会议论文。
 - 严禁写入未公开发布的内部芯片代号、内部服务器地址/凭据或未经验收的探索性测试数字。
 - 保持务实、克制的系统工程表达风格，避免夸大式广告口号。
-- 本仓库遵循 **木兰宽松许可证（Mulan PSL v2）**，详见 [`LICENSE.md`](LICENSE.md)。
+- 本仓库遵循 **木兰宽松许可证（Mulan PSL v2）**，详见 [`LICENSE`](LICENSE)（第三方依赖声明见 [`THIRD_PARTY_LICENSES.txt`](THIRD_PARTY_LICENSES.txt)）。
+- 贡献流程、安全漏洞上报与社区行为准则详见 [`CONTRIBUTING.md`](CONTRIBUTING.md)、[`SECURITY.md`](SECURITY.md) 与 [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)。

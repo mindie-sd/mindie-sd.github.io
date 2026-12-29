@@ -1,3 +1,16 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2026-2026. All Rights Reserved.
+ * MindIE-SD is licensed under Mulan PSL v2.
+ * You can use this software according to the terms and conditions of the Mulan PSL v2.
+ * You may obtain a copy of Mulan PSL v2 at:
+ *          http://license.coscl.org.cn/MulanPSL2
+ * THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND,
+ * EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO NON-INFRINGEMENT,
+ * MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
+ * See the Mulan PSL v2 for more details.
+ */
+
+import DOMPurify from 'dompurify';
 import { Marked } from 'marked';
 import hljs from 'highlight.js/lib/core';
 import python from 'highlight.js/lib/languages/python';
@@ -42,6 +55,33 @@ export interface BlogPost {
   markdown: string;
   html: string;
   toc: TocItem[];
+}
+
+function escapeHtml(input: string): string {
+  return input
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function sanitizeSafeUrl(rawUrl: string | undefined): string | undefined {
+  if (!rawUrl) return undefined;
+  const trimmed = rawUrl.trim();
+  if (!trimmed || /[\u0000-\u001F\u007F]/.test(trimmed)) return undefined;
+  if (trimmed.startsWith('#') || trimmed.startsWith('/') || trimmed.startsWith('./') || trimmed.startsWith('../')) {
+    return trimmed;
+  }
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:' || parsed.protocol === 'mailto:') {
+      return trimmed;
+    }
+  } catch {
+    return undefined;
+  }
+  return undefined;
 }
 
 function decodeHtmlEntities(input: string): string {
@@ -104,6 +144,30 @@ function renderMarkdownWithToc(markdown: string): { html: string; toc: TocItem[]
     gfm: true,
     breaks: false,
     renderer: {
+      html({ raw }) {
+        // Escape raw HTML in Markdown posts to prevent XSS injection
+        return escapeHtml(raw);
+      },
+      link({ href, title, tokens }) {
+        const text = this.parser.parseInline(tokens);
+        const safeHref = sanitizeSafeUrl(href);
+        if (!safeHref) {
+          return text;
+        }
+        const titleAttr = title ? ` title="${escapeHtml(title)}"` : '';
+        const isExternal = /^https?:\/\//i.test(safeHref);
+        const relAttr = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+        return `<a href="${escapeHtml(safeHref)}"${titleAttr}${relAttr}>${text}</a>`;
+      },
+      image({ href, title, text }) {
+        const safeHref = sanitizeSafeUrl(href);
+        const altAttr = escapeHtml(text || '');
+        if (!safeHref) {
+          return altAttr;
+        }
+        const titleAttr = title ? ` title="${escapeHtml(title)}"` : '';
+        return `<img src="${escapeHtml(safeHref)}" alt="${altAttr}"${titleAttr} loading="lazy" />`;
+      },
       heading({ tokens, depth }) {
         const rendered = this.parser.parseInline(tokens);
         const plain = decodeHtmlEntities(rendered.replace(/<[^>]+>/g, ''));
@@ -125,17 +189,20 @@ function renderMarkdownWithToc(markdown: string): { html: string; toc: TocItem[]
         const highlighted =
           language !== 'plaintext'
             ? hljs.highlight(text, { language }).value
-            : text
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;');
-        const label = (lang || 'code').toUpperCase();
+            : escapeHtml(text);
+        const label = escapeHtml((lang || 'code').toUpperCase());
         return `<div class="msd-code-window" style="margin:1.4rem 0 1.65rem;"><div class="msd-code-header"><span>${label}</span></div><pre style="margin:0;border:none;border-radius:0;"><code class="hljs language-${language}">${highlighted}</code></pre></div>\n`;
       },
     },
   });
 
-  const html = markedInstance.parse(markdown) as string;
+  const rawHtml = markedInstance.parse(markdown) as string;
+  const html = DOMPurify.sanitize(rawHtml, {
+    USE_PROFILES: { html: true },
+    FORBID_TAGS: ['script', 'style', 'iframe', 'object', 'embed', 'form', 'input', 'textarea', 'select'],
+    FORBID_ATTR: ['onerror', 'onload', 'onclick', 'onmouseover', 'onfocus', 'srcdoc'],
+    ADD_ATTR: ['target', 'rel', 'loading'],
+  });
   return { html, toc };
 }
 
@@ -184,7 +251,7 @@ export function getAllBlogPosts(): BlogPost[] {
       readTime: (meta.readTime as string) || '8 min read',
       metricBadge: (meta.metricBadge as string) || 'DEEP DIVE',
       featured: Boolean(meta.featured),
-      coverImage: (meta.coverImage as string) || undefined,
+      coverImage: sanitizeSafeUrl(meta.coverImage as string | undefined),
       summary: (meta.summary as string) || '',
       summaryZh: (meta.summaryZh as string) || (meta.summary as string) || '',
       markdown: body,

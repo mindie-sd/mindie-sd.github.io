@@ -1,3 +1,15 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2026-2026. All Rights Reserved.
+ * MindIE-SD is licensed under Mulan PSL v2.
+ * You can use this software according to the terms and conditions of the Mulan PSL v2.
+ * You may obtain a copy of Mulan PSL v2 at:
+ *          http://license.coscl.org.cn/MulanPSL2
+ * THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND,
+ * EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO NON-INFRINGEMENT,
+ * MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
+ * See the Mulan PSL v2 for more details.
+ */
+
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Lang, REPO_LINKS } from '../data/siteData';
@@ -22,7 +34,7 @@ export const Footer: React.FC<FooterProps> = ({ lang, onNavigate }) => {
               <a
                 href={REPO_LINKS.pypi}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="msd-pypi-link"
               >
                 <span>v{pypiVersion}</span>
@@ -66,27 +78,27 @@ export const Footer: React.FC<FooterProps> = ({ lang, onNavigate }) => {
             <h4>{lang === 'en' ? 'Research & ecosystem' : '论文与生态'}</h4>
             <ul>
               <li>
-                <a href={REPO_LINKS.mxAttentionArxiv} target="_blank" rel="noreferrer">
+                <a href={REPO_LINKS.mxAttentionArxiv} target="_blank" rel="noopener noreferrer">
                   MXAttention
                 </a>
               </li>
               <li>
-                <a href={REPO_LINKS.rotateAttentionArxiv} target="_blank" rel="noreferrer">
+                <a href={REPO_LINKS.rotateAttentionArxiv} target="_blank" rel="noopener noreferrer">
                   RotateAttention
                 </a>
               </li>
               <li>
-                <a href={REPO_LINKS.rainFusionPdf} target="_blank" rel="noreferrer">
+                <a href={REPO_LINKS.rainFusionPdf} target="_blank" rel="noopener noreferrer">
                   RainFusion 2.0
                 </a>
               </li>
               <li>
-                <a href="https://gitcode.com/Ascend/FlashGen" target="_blank" rel="noreferrer">
+                <a href="https://gitcode.com/Ascend/FlashGen" target="_blank" rel="noopener noreferrer">
                   Ascend/FlashGen
                 </a>
               </li>
               <li>
-                <a href={REPO_LINKS.vllmOmni} target="_blank" rel="noreferrer">
+                <a href={REPO_LINKS.vllmOmni} target="_blank" rel="noopener noreferrer">
                   vLLM-Omni
                 </a>
               </li>
@@ -97,7 +109,7 @@ export const Footer: React.FC<FooterProps> = ({ lang, onNavigate }) => {
             <h4>{lang === 'en' ? 'Community' : '社区'}</h4>
             <ul>
               <li>
-                <a href={REPO_LINKS.gitcode} target="_blank" rel="noreferrer">
+                <a href={REPO_LINKS.gitcode} target="_blank" rel="noopener noreferrer">
                   GitCode
                 </a>
               </li>
@@ -105,28 +117,28 @@ export const Footer: React.FC<FooterProps> = ({ lang, onNavigate }) => {
                 <a
                   href={lang === 'en' ? REPO_LINKS.docsEn : REPO_LINKS.docsZh}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                 >
                   Read the Docs
                 </a>
               </li>
               <li>
-                <a href={REPO_LINKS.pypi} target="_blank" rel="noreferrer">
+                <a href={REPO_LINKS.pypi} target="_blank" rel="noopener noreferrer">
                   PyPI
                 </a>
               </li>
               <li>
-                <a href={REPO_LINKS.modelers} target="_blank" rel="noreferrer">
+                <a href={REPO_LINKS.modelers} target="_blank" rel="noopener noreferrer">
                   Modelers
                 </a>
               </li>
               <li>
-                <a href={REPO_LINKS.sigMeeting} target="_blank" rel="noreferrer">
+                <a href={REPO_LINKS.sigMeeting} target="_blank" rel="noopener noreferrer">
                   SIG Meetings
                 </a>
               </li>
               <li>
-                <a href="./rss.xml" target="_blank" rel="noreferrer">
+                <a href="./rss.xml" target="_blank" rel="noopener noreferrer">
                   RSS Feed
                 </a>
               </li>

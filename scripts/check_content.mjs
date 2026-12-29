@@ -1,8 +1,22 @@
 #!/usr/bin/env node
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2026-2026. All Rights Reserved.
+ * MindIE-SD is licensed under Mulan PSL v2.
+ * You can use this software according to the terms and conditions of the Mulan PSL v2.
+ * You may obtain a copy of Mulan PSL v2 at:
+ *          http://license.coscl.org.cn/MulanPSL2
+ * THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND,
+ * EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO NON-INFRINGEMENT,
+ * MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
+ * See the Mulan PSL v2 for more details.
+ */
+
 /**
- * MindIE SD Site Content & Asset Quality Gate
- * Validates blog Markdown frontmatter, broken local asset links, duplicate slugs,
- * featured post hygiene, and binary asset file sizes before build / PR merge.
+ * MindIE SD Site Content, License & Security Quality Gate
+ * Validates:
+ *   1. Blog Markdown frontmatter, slugs, broken asset links & XSS/raw HTML hygiene
+ *   2. Binary asset size limits & PNG ancillary metadata (EXIF/XMP/tEXt) hygiene
+ *   3. Source file Mulan PSL v2 copyright headers & generic secret/private-IP hygiene
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -40,6 +54,8 @@ const WARN_ASSET_BYTES = 2.5 * 1024 * 1024; // 2.5 MB
 const MAX_ASSET_BYTES = 8 * 1024 * 1024; // 8 MB hard limit for images/GIFs
 const MAX_VIDEO_BYTES = 16 * 1024 * 1024; // 16 MB limit for local MP4 preview assets
 
+const FORBIDDEN_PNG_CHUNKS = new Set(['tEXt', 'iTXt', 'zTXt', 'eXIf', 'tIME']);
+
 const errors = [];
 const warnings = [];
 
@@ -70,6 +86,13 @@ function parseFrontmatter(raw) {
   return { meta, body };
 }
 
+function stripFencedAndInlineCode(markdown) {
+  return markdown
+    .replace(/```[\s\S]*?```/g, '')
+    .replace(/~~~[\s\S]*?~~~/g, '')
+    .replace(/`[^`\n]+`/g, '');
+}
+
 function checkLocalAsset(assetRef, sourceFile) {
   if (!assetRef || /^https?:\/\//i.test(assetRef)) return;
   const cleaned = assetRef.replace(/^\.\//, '').replace(/^\//, '').split('?')[0];
@@ -79,7 +102,40 @@ function checkLocalAsset(assetRef, sourceFile) {
   }
 }
 
-// 1. Validate blog Markdown files
+function checkPngMetadata(filePath, displayName) {
+  const buf = fs.readFileSync(filePath);
+  if (buf.length < 8 || buf.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a') return;
+  let pos = 8;
+  const found = [];
+  while (pos + 8 <= buf.length) {
+    const len = buf.readUInt32BE(pos);
+    const type = buf.subarray(pos + 4, pos + 8).toString('latin1');
+    if (FORBIDDEN_PNG_CHUNKS.has(type)) {
+      found.push(type);
+    }
+    pos += 12 + len;
+  }
+  if (found.length > 0) {
+    errors.push(
+      `[${displayName}] PNG contains ancillary metadata chunk(s) (${found.join(', ')}). Strip EXIF/XMP/tEXt metadata before committing.`
+    );
+  }
+}
+
+function walkFiles(dir, predicate, out = []) {
+  if (!fs.existsSync(dir)) return out;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      walkFiles(full, predicate, out);
+    } else if (entry.isFile() && predicate(full)) {
+      out.push(full);
+    }
+  }
+  return out;
+}
+
+// 1. Validate blog Markdown files (frontmatter, links, XSS/raw HTML hygiene)
 if (!fs.existsSync(BLOG_DIR)) {
   errors.push(`Missing blog directory: ${BLOG_DIR}`);
 } else {
@@ -132,12 +188,35 @@ if (!fs.existsSync(BLOG_DIR)) {
     }
 
     if (meta.coverImage) {
-      checkLocalAsset(meta.coverImage, file);
+      if (/^(javascript|vbscript|data):/i.test(String(meta.coverImage).trim())) {
+        errors.push(`[${file}] Unsafe coverImage URL scheme: "${meta.coverImage}".`);
+      } else {
+        checkLocalAsset(meta.coverImage, file);
+      }
+    }
+
+    if (meta.sourceDoc && /^(javascript|vbscript|data|http):/i.test(String(meta.sourceDoc).trim())) {
+      errors.push(`[${file}] Unsafe or non-HTTPS sourceDoc URI: "${meta.sourceDoc}".`);
     }
 
     // Check inline Markdown image references ![alt](path)
     for (const m of body.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)) {
       checkLocalAsset(m[1].trim(), file);
+    }
+
+    // Security check on Markdown prose (outside fenced/inline code blocks)
+    const prose = stripFencedAndInlineCode(body);
+    if (/<(script|iframe|object|embed|svg|style|form|input)\b/i.test(prose)) {
+      errors.push(`[${file}] Forbidden active HTML tag detected in blog Markdown prose.`);
+    }
+    if (/<[a-zA-Z][a-zA-Z0-9-]*(\s[^>]*)?>/.test(prose)) {
+      errors.push(`[${file}] Raw HTML tag detected in blog Markdown prose; use pure Markdown syntax.`);
+    }
+    if (/\b(?:javascript|vbscript):/i.test(prose) || /\bon[a-z]{2,}\s*=/i.test(prose)) {
+      errors.push(`[${file}] Forbidden script URI or inline event handler detected in blog Markdown.`);
+    }
+    for (const m of prose.matchAll(/\[[^\]]*\]\((http:\/\/[^)]+)\)/gi)) {
+      errors.push(`[${file}] Non-HTTPS external link detected: "${m[1]}". Use https:// instead.`);
     }
 
     // Warn on raw LaTeX delimiters since blog renders Markdown without KaTeX
@@ -153,9 +232,9 @@ if (!fs.existsSync(BLOG_DIR)) {
   }
 }
 
-// 2. Check asset sizes in public/assets/
+// 2. Check asset sizes & PNG metadata hygiene in public/assets/
 if (fs.existsSync(ASSETS_DIR)) {
-  for (const name of fs.readdirSync(ASSETS_DIR)) {
+  for (const name of fs.readdirSync(ASSETS_DIR).sort()) {
     const full = path.join(ASSETS_DIR, name);
     const stat = fs.statSync(full);
     if (!stat.isFile()) continue;
@@ -170,6 +249,51 @@ if (fs.existsSync(ASSETS_DIR)) {
         `[assets/${name}] Large asset (${(stat.size / 1024 / 1024).toFixed(2)} MB). Consider compressing or hosting MP4 via GitHub Releases before pushing.`
       );
     }
+    if (/\.png$/i.test(name)) {
+      checkPngMetadata(full, `assets/${name}`);
+    }
+  }
+}
+
+// 3. Check Mulan PSL v2 copyright headers across source & script files
+const headerTargets = [
+  ...walkFiles(path.join(ROOT, 'src'), (f) => /\.(ts|tsx|css)$/.test(f)),
+  ...walkFiles(path.join(ROOT, 'scripts'), (f) => /\.mjs$/.test(f)),
+  path.join(ROOT, 'vite.config.ts'),
+  path.join(ROOT, 'deploy-gh-pages.sh'),
+].filter((f) => fs.existsSync(f));
+
+for (const filePath of headerTargets) {
+  const rel = path.relative(ROOT, filePath);
+  const head = fs.readFileSync(filePath, 'utf8').slice(0, 700);
+  if (!head.includes('MindIE-SD is licensed under Mulan PSL v2.')) {
+    errors.push(`[${rel}] Missing standard Mulan PSL v2 copyright header (see LICENSE).`);
+  }
+}
+
+// 4. Generic secret & internal-infrastructure leak hygiene check
+const scanTargets = [
+  ...walkFiles(path.join(ROOT, 'src'), (f) => /\.(ts|tsx|md|css)$/.test(f)),
+  ...walkFiles(path.join(ROOT, 'scripts'), (f) => /\.mjs$/.test(f)),
+];
+
+const PRIVATE_KEY_RE = /-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY-----/;
+const CORP_EMAIL_RE = /\b[A-Za-z0-9._%+-]+@huawei\.com\b/i;
+const PRIVATE_IP_RE =
+  /\b(?:10\.(?:\d{1,3}\.){2}\d{1,3}|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3})\b/;
+
+for (const filePath of scanTargets) {
+  const rel = path.relative(ROOT, filePath);
+  if (rel === path.join('scripts', 'check_content.mjs')) continue;
+  const content = fs.readFileSync(filePath, 'utf8');
+  if (PRIVATE_KEY_RE.test(content)) {
+    errors.push(`[${rel}] Detected private key block; remove credentials immediately.`);
+  }
+  if (CORP_EMAIL_RE.test(content)) {
+    errors.push(`[${rel}] Detected internal corporate email address; remove before publishing.`);
+  }
+  if (PRIVATE_IP_RE.test(content)) {
+    errors.push(`[${rel}] Detected RFC1918 private IP address; replace with loopback/placeholder.`);
   }
 }
 
@@ -179,9 +303,11 @@ if (warnings.length > 0) {
 }
 
 if (errors.length > 0) {
-  console.error('\n❌ Content check failed:');
+  console.error('\n❌ Content / security / license check failed:');
   for (const e of errors) console.error(`  - ${e}`);
   process.exit(1);
 }
 
-console.log('✅ Content check passed (blog frontmatter, slugs, asset links & sizes verified).');
+console.log(
+  `✅ Quality gate passed (${headerTargets.length} license headers, blog XSS/frontmatter, PNG metadata, asset links & sizes verified).`
+);

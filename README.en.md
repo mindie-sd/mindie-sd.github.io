@@ -96,4 +96,5 @@ Reference upstream [`Ascend/MindIE-SD`](https://gitcode.com/Ascend/MindIE-SD) (`
 ## 6. Compliance & License
 
 - Publish only publicly released facts, metrics, models, and papers from `Ascend/MindIE-SD` or public preprints.
-- Licensed under **Mulan PSL v2** ([`LICENSE.md`](LICENSE.md)).
+- Licensed under **Mulan PSL v2** ([`LICENSE`](LICENSE); third-party notices in [`THIRD_PARTY_LICENSES.txt`](THIRD_PARTY_LICENSES.txt)).
+- See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md), and [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) for contribution, security disclosure, and community guidelines.

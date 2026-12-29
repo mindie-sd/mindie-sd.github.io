@@ -1,0 +1,18 @@
+# MindIE SD Website Code Owners
+# All changes—especially public blog posts, benchmark data, media assets,
+# governance files, security policy, and CI workflows—require maintainer review.
+
+* @sirius2alpha
+
+# High-sensitivity content & external disclosure paths
+/src/content/blog/ @sirius2alpha
+/src/data/ @sirius2alpha
+/public/assets/ @sirius2alpha
+
+# Security, governance & CI configuration
+/.github/ @sirius2alpha
+/index.html @sirius2alpha
+/LICENSE @sirius2alpha
+/SECURITY.md @sirius2alpha
+/CONTRIBUTING.md @sirius2alpha
+/scripts/ @sirius2alpha

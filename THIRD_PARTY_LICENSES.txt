@@ -1,0 +1,41 @@
+MindIE SD Official Website (mindie-sd/mindie-sd.github.io)
+Third-Party Open Source Software Notice
+
+This project is licensed under Mulan PSL v2 (see LICENSE).
+The following third-party open-source runtime dependencies are bundled into the
+static website build (see package.json and package-lock.json for exact lockfile
+resolution):
+
+1. React & React DOM
+   - Packages: react (18.3.1), react-dom (18.3.1)
+   - License: MIT
+   - Copyright: Meta Platforms, Inc. and affiliates
+   - Homepage: https://react.dev/
+
+2. DOMPurify
+   - Package: dompurify (3.5.2)
+   - License: Dual-licensed under MPL-2.0 OR Apache-2.0 (used under Apache-2.0)
+   - Copyright: Dr.-Ing. Mario Heiderich, Cure53 and contributors
+   - Homepage: https://github.com/cure53/DOMPurify
+
+3. Marked
+   - Package: marked (14.1.4)
+   - License: MIT
+   - Copyright: Christopher Jeffrey and contributors
+   - Homepage: https://marked.js.org/
+
+4. highlight.js
+   - Package: highlight.js (11.12.0)
+   - License: BSD-3-Clause
+   - Copyright: Ivan Sagalaev, Josh Goebel and contributors
+   - Homepage: https://highlightjs.org/
+
+5. Lucide React
+   - Package: lucide-react (0.460.0)
+   - License: ISC
+   - Copyright: Eric Fennis and Lucide Contributors
+   - Homepage: https://lucide.dev/
+
+Build-time development tools (not redistributed as source in this repository):
+- Vite (MIT), @vitejs/plugin-react (MIT), TypeScript (Apache-2.0),
+  @types/react (MIT), @types/react-dom (MIT), @types/dompurify (MIT).

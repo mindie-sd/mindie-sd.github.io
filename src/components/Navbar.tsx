@@ -1,3 +1,15 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2026-2026. All Rights Reserved.
+ * MindIE-SD is licensed under Mulan PSL v2.
+ * You can use this software according to the terms and conditions of the Mulan PSL v2.
+ * You may obtain a copy of Mulan PSL v2 at:
+ *          http://license.coscl.org.cn/MulanPSL2
+ * THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND,
+ * EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO NON-INFRINGEMENT,
+ * MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
+ * See the Mulan PSL v2 for more details.
+ */
+
 import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, ExternalLink, Menu, Moon, Sun, X } from 'lucide-react';
 import { Lang, REPO_LINKS } from '../data/siteData';
@@ -100,7 +112,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="msd-pypi-link"
             href={REPO_LINKS.pypi}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             title={
               lang === 'en'
                 ? `View latest MindIE SD release v${pypiVersion} on PyPI`
@@ -151,7 +163,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="msd-icon-btn msd-desktop-only"
             href={lang === 'en' ? REPO_LINKS.docsEn : REPO_LINKS.docsZh}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             <span>{lang === 'en' ? 'Docs' : '文档'}</span>
             <ExternalLink size={13} />
@@ -201,7 +213,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="msd-text-link"
             href={REPO_LINKS.gitcode}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             <span>GitCode</span>
             <ArrowUpRight size={14} />
