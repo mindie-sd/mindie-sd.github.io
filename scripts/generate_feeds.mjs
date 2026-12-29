@@ -19,7 +19,7 @@ function getSiteUrl() {
   }
   const src = fs.readFileSync(RELEASE_CFG, 'utf8');
   const m = src.match(/siteUrl:\s*['"]([^'"]+)['"]/);
-  return (m ? m[1] : 'https://sirius2alpha.github.io/mindie-sd-site/').replace(/\/?$/, '/');
+  return (m ? m[1] : 'https://mindie-sd.github.io/').replace(/\/?$/, '/');
 }
 
 function escapeXml(str) {

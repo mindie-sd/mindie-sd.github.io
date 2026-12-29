@@ -4,9 +4,9 @@
 
 本仓库是 **MindIE SD**（Mind Inference Engine Stable Diffusion）的独立官方展示网站与 Markdown 工程技术博客仓库，与核心 Python / AscendC 代码主仓（[`Ascend/MindIE-SD`](https://gitcode.com/Ascend/MindIE-SD)）彻底解耦。
 
-- **在线官网**：https://sirius2alpha.github.io/mindie-sd-site/
-- **工程技术博客**：https://sirius2alpha.github.io/mindie-sd-site/#/blog
-- **RSS 订阅源**：https://sirius2alpha.github.io/mindie-sd-site/rss.xml
+- **在线官网**：https://mindie-sd.github.io/
+- **工程技术博客**：https://mindie-sd.github.io/#/blog
+- **RSS 订阅源**：https://mindie-sd.github.io/rss.xml
 - **API 文档（Read the Docs / Sphinx）**：https://mindie-sd.readthedocs.io/
 
 ---

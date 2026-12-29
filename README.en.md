@@ -4,9 +4,9 @@ English | [简体中文](./README.md)
 
 Standalone showcase website and Markdown engineering blog for **MindIE SD** (Mind Inference Engine Stable Diffusion), decoupled from the core Python/AscendC repository ([`Ascend/MindIE-SD`](https://gitcode.com/Ascend/MindIE-SD)).
 
-- **Live Site**: https://sirius2alpha.github.io/mindie-sd-site/
-- **Engineering Blog**: https://sirius2alpha.github.io/mindie-sd-site/#/blog
-- **RSS Feed**: https://sirius2alpha.github.io/mindie-sd-site/rss.xml
+- **Live Site**: https://mindie-sd.github.io/
+- **Engineering Blog**: https://mindie-sd.github.io/#/blog
+- **RSS Feed**: https://mindie-sd.github.io/rss.xml
 - **API Docs (Sphinx / Read the Docs)**: https://mindie-sd.readthedocs.io/
 
 ---

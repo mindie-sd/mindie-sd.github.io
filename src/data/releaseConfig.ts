@@ -15,5 +15,5 @@ export const RELEASE_CONFIG = {
   torchNpuVersion: '26.2.0',
   mindClusterVersion: '26.2.0',
   /** Canonical site URL used for RSS feed & sitemap generation */
-  siteUrl: 'https://sirius2alpha.github.io/mindie-sd-site/',
+  siteUrl: 'https://mindie-sd.github.io/',
 } as const;
