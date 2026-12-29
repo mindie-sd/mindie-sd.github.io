@@ -57,8 +57,8 @@ export const YEARBOOK_PROMO = {
     zh: 'MindIE SD 2026 开发者年度年鉴上线 · 输入 GitCode ID 拆封你的年度报告',
   },
   mobileMessage: {
-    en: '2026 Yearbook is live — Unwrap Wrapped',
-    zh: '2026 开发者年鉴上线 · 拆封报告',
+    en: 'Unwrap Wrapped',
+    zh: '拆封你的年度报告',
   },
   cta: {
     en: 'Explore',

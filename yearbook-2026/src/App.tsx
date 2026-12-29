@@ -172,6 +172,16 @@ export const App: React.FC = () => {
           </nav>
 
           <div className="header-tools">
+            {!isWrapped && (
+              <button
+                type="button"
+                className="header-mobile-wrapped-btn"
+                onClick={() => navigateWrapped()}
+              >
+                {locale === 'zh' ? '报告' : 'Wrapped'}
+              </button>
+            )}
+
             <a
               href={OFFICIAL_SITE_URL}
               {...(IS_HOSTED_SUBPATH ? {} : { target: '_blank', rel: 'noopener noreferrer' })}

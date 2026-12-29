@@ -335,7 +335,12 @@ export const MonthlyTrajectoryChart: React.FC<{
           {monthly.map((m, i) => {
             const isHot = i === activeIdx;
             return (
-              <g key={m.month} onMouseEnter={() => setHoverIdx(i)} style={{ cursor: 'pointer' }}>
+              <g
+                key={m.month}
+                onMouseEnter={() => setHoverIdx(i)}
+                onClick={() => setHoverIdx(i)}
+                style={{ cursor: 'pointer' }}
+              >
                 <rect
                   x={xAt(i) - innerW / 24}
                   y={padT}

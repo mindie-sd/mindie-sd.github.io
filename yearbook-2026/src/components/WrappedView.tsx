@@ -911,7 +911,7 @@ export const WrappedView: React.FC<WrappedViewProps> = ({
                       >
                         <AvatarMonogram handle={cb.handle} avatarUrl={cb.avatarUrl} size={32} />
                         <span className="cobuilder-handle">
-                          @{cb.handle}
+                          <span className="cobuilder-handle-text">@{cb.handle}</span>
                           <ArrowUpRight size={13} className="ext-arrow" aria-hidden="true" />
                         </span>
                         <span className="cobuilder-overlap mono tabular">

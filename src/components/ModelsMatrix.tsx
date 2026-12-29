@@ -252,6 +252,9 @@ export const ModelsMatrix: React.FC<ModelsMatrixProps> = ({ lang }) => {
         </Reveal>
 
         <Reveal delay={70}>
+          <div className="msd-table-scroll-hint" aria-hidden="true">
+            {lang === 'en' ? '← Swipe horizontally for full matrix →' : '← 左右滑动查看完整支持矩阵 →'}
+          </div>
           <div className="msd-table-wrap">
             <table className="msd-table">
               <thead>

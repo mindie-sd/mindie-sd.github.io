@@ -81,6 +81,9 @@ export const BenchmarksSection: React.FC<BenchmarksSectionProps> = ({ lang }) =>
         </Reveal>
 
         <Reveal delay={50}>
+          <div className="msd-table-scroll-hint" aria-hidden="true">
+            {lang === 'en' ? '← Swipe horizontally for full metrics →' : '← 左右滑动查看完整性能指标 →'}
+          </div>
           <div className="msd-table-wrap">
             <table className="msd-table msd-table-compact">
               <thead>

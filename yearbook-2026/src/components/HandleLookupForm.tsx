@@ -161,24 +161,26 @@ export const HandleLookupForm: React.FC<HandleLookupFormProps> = ({
   return (
     <form ref={wrapRef} className={`handle-lookup-form ${className}`} onSubmit={handleSubmit}>
       <div className="lookup-input-row">
-        <span className="lookup-at mono" aria-hidden="true">@</span>
-        <input
-          type="text"
-          value={query}
-          onFocus={() => setOpen(true)}
-          onChange={(e) => {
-            setQuery(e.target.value);
-            setOpen(true);
-            if (errorMsg) setErrorMsg('');
-          }}
-          onKeyDown={handleKeyDown}
-          placeholder={placeholder}
-          autoComplete="off"
-          role="combobox"
-          aria-expanded={showMenu}
-          aria-autocomplete="list"
-          aria-label="GitCode handle"
-        />
+        <div className="lookup-field-wrap">
+          <span className="lookup-at mono" aria-hidden="true">@</span>
+          <input
+            type="text"
+            value={query}
+            onFocus={() => setOpen(true)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setOpen(true);
+              if (errorMsg) setErrorMsg('');
+            }}
+            onKeyDown={handleKeyDown}
+            placeholder={placeholder}
+            autoComplete="off"
+            role="combobox"
+            aria-expanded={showMenu}
+            aria-autocomplete="list"
+            aria-label="GitCode handle"
+          />
+        </div>
         <button type="submit" className="btn-crimson btn-compact">
           <span>{buttonLabel}</span>
           <ArrowRight size={15} />

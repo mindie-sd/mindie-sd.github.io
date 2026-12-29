@@ -284,9 +284,10 @@ export const WrappedSceneCanvas: React.FC<WrappedSceneCanvasProps> = ({
       ctx.save();
       ctx.globalAlpha = alpha * (subtle ? 0.55 : 1);
 
-      const sunX = w * 0.77;
-      const sunY = h * 0.24 + Math.sin(tick * 0.5) * 4;
-      const sunR = Math.min(w, h) * 0.125;
+      const isCompact = w < 460;
+      const sunX = isCompact ? w * 0.86 : w * 0.77;
+      const sunY = (isCompact ? h * 0.21 : h * 0.24) + Math.sin(tick * 0.5) * 4;
+      const sunR = Math.min(w, h) * (isCompact ? 0.092 : 0.125);
 
       // Soft sun wash
       const wash = ctx.createRadialGradient(sunX, sunY, sunR * 0.3, sunX, sunY, sunR * 2.8);
